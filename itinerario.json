@@ -1,7 +1,7 @@
 {
  "actualizado": "2026-11-28",
- "fuente": "Airtable 10.5 Calendario Semanal · Rotación de un publicista por día (lun–sáb), sin chocar con los eventos del Calendario de Eventos de la Base de Conocimiento",
- "nota_eventos": "El coordinador le avisa a cada publicista con anticipación cuándo le toca cubrir un evento de su sede (misa, firma, acto de grado, supervivencia, open day, servicio a bordo). El día del evento ese publicista no tiene pieza del itinerario: el evento es su contenido.",
+ "fuente": "Airtable 10.5 Calendario Semanal · Rotación de regulares + especiales por día (lun–sáb) + RPA, sincronizado con Calendario de Eventos de Planificación",
+ "nota_eventos": "El coordinador le avisa a cada publicista con anticipación cuándo le toca cubrir un evento de su sede (supervivencia, open day, servicio a bordo, misa, firma, acto de grado, etc.). Los eventos de Planificación también aparecen arriba en el itinerario semanal.",
  "itinerario": [
   {
    "fecha": "2026-11-23",
@@ -10,6 +10,22 @@
    "persona1": "María Leal",
    "sede1": "San Cristóbal",
    "formato1": "Video",
+   "persona2": "",
+   "sede2": "",
+   "formato2": "",
+   "persona3": "",
+   "sede3": "",
+   "que": "",
+   "listo": false,
+   "plataformas": "Instagram, TikTok, YouTube"
+  },
+  {
+   "fecha": "2026-11-23",
+   "dia": "Lunes",
+   "servicio": "Curso especial",
+   "persona1": "Pedro Meléndez",
+   "sede1": "",
+   "formato1": "Curso especial",
    "persona2": "",
    "sede2": "",
    "formato2": "",
@@ -36,6 +52,22 @@
    "plataformas": "Instagram, TikTok, YouTube"
   },
   {
+   "fecha": "2026-11-24",
+   "dia": "Martes",
+   "servicio": "Curso especial",
+   "persona1": "Pedro Meléndez",
+   "sede1": "",
+   "formato1": "Curso especial",
+   "persona2": "",
+   "sede2": "",
+   "formato2": "",
+   "persona3": "",
+   "sede3": "",
+   "que": "",
+   "listo": false,
+   "plataformas": "Instagram, TikTok, YouTube"
+  },
+  {
    "fecha": "2026-11-25",
    "dia": "Miércoles",
    "servicio": "DDV",
@@ -52,9 +84,57 @@
    "plataformas": "Instagram, TikTok, YouTube"
   },
   {
+   "fecha": "2026-11-25",
+   "dia": "Miércoles",
+   "servicio": "Curso especial",
+   "persona1": "Pedro Meléndez",
+   "sede1": "",
+   "formato1": "Curso especial",
+   "persona2": "",
+   "sede2": "",
+   "formato2": "",
+   "persona3": "",
+   "sede3": "",
+   "que": "",
+   "listo": false,
+   "plataformas": "Instagram, TikTok, YouTube"
+  },
+  {
    "fecha": "2026-11-26",
    "dia": "Jueves",
    "servicio": "Inglés",
+   "persona1": "Victor Bozo",
+   "sede1": "Barquisimeto",
+   "formato1": "Video",
+   "persona2": "",
+   "sede2": "",
+   "formato2": "",
+   "persona3": "",
+   "sede3": "",
+   "que": "",
+   "listo": false,
+   "plataformas": "Instagram, TikTok, YouTube"
+  },
+  {
+   "fecha": "2026-11-26",
+   "dia": "Jueves",
+   "servicio": "Curso especial",
+   "persona1": "Pedro Meléndez",
+   "sede1": "",
+   "formato1": "Curso especial",
+   "persona2": "",
+   "sede2": "",
+   "formato2": "",
+   "persona3": "",
+   "sede3": "",
+   "que": "",
+   "listo": false,
+   "plataformas": "Instagram, TikTok, YouTube"
+  },
+  {
+   "fecha": "2026-11-27",
+   "dia": "Viernes",
+   "servicio": "RPA",
    "persona1": "Victor Bozo",
    "sede1": "Barquisimeto",
    "formato1": "Video",
@@ -100,12 +180,44 @@
    "plataformas": "Instagram, TikTok, YouTube"
   },
   {
+   "fecha": "2026-11-28",
+   "dia": "Sábado",
+   "servicio": "Curso especial",
+   "persona1": "Pedro Meléndez",
+   "sede1": "",
+   "formato1": "Curso especial",
+   "persona2": "",
+   "sede2": "",
+   "formato2": "",
+   "persona3": "",
+   "sede3": "",
+   "que": "",
+   "listo": false,
+   "plataformas": "Instagram, TikTok, YouTube"
+  },
+  {
    "fecha": "2026-11-30",
    "dia": "Lunes",
    "servicio": "TMA",
    "persona1": "Aaron Vargas",
    "sede1": "Maracaibo",
    "formato1": "Video",
+   "persona2": "",
+   "sede2": "",
+   "formato2": "",
+   "persona3": "",
+   "sede3": "",
+   "que": "",
+   "listo": false,
+   "plataformas": "Instagram, TikTok, YouTube"
+  },
+  {
+   "fecha": "2026-11-30",
+   "dia": "Lunes",
+   "servicio": "Curso especial",
+   "persona1": "Pedro Meléndez",
+   "sede1": "",
+   "formato1": "Curso especial",
    "persona2": "",
    "sede2": "",
    "formato2": "",
@@ -132,6 +244,22 @@
    "plataformas": "Instagram, TikTok, YouTube"
   },
   {
+   "fecha": "2026-12-01",
+   "dia": "Martes",
+   "servicio": "Curso especial",
+   "persona1": "Pedro Meléndez",
+   "sede1": "",
+   "formato1": "Curso especial",
+   "persona2": "",
+   "sede2": "",
+   "formato2": "",
+   "persona3": "",
+   "sede3": "",
+   "que": "",
+   "listo": false,
+   "plataformas": "Instagram, TikTok, YouTube"
+  },
+  {
    "fecha": "2026-12-02",
    "dia": "Miércoles",
    "servicio": "PPA",
@@ -148,11 +276,59 @@
    "plataformas": "Instagram, TikTok, YouTube"
   },
   {
+   "fecha": "2026-12-02",
+   "dia": "Miércoles",
+   "servicio": "Curso especial",
+   "persona1": "Pedro Meléndez",
+   "sede1": "",
+   "formato1": "Curso especial",
+   "persona2": "",
+   "sede2": "",
+   "formato2": "",
+   "persona3": "",
+   "sede3": "",
+   "que": "",
+   "listo": false,
+   "plataformas": "Instagram, TikTok, YouTube"
+  },
+  {
    "fecha": "2026-12-03",
    "dia": "Jueves",
    "servicio": "TDC",
    "persona1": "Michel Marín",
    "sede1": "Valencia",
+   "formato1": "Video",
+   "persona2": "",
+   "sede2": "",
+   "formato2": "",
+   "persona3": "",
+   "sede3": "",
+   "que": "",
+   "listo": false,
+   "plataformas": "Instagram, TikTok, YouTube"
+  },
+  {
+   "fecha": "2026-12-03",
+   "dia": "Jueves",
+   "servicio": "Curso especial",
+   "persona1": "Pedro Meléndez",
+   "sede1": "",
+   "formato1": "Curso especial",
+   "persona2": "",
+   "sede2": "",
+   "formato2": "",
+   "persona3": "",
+   "sede3": "",
+   "que": "",
+   "listo": false,
+   "plataformas": "Instagram, TikTok, YouTube"
+  },
+  {
+   "fecha": "2026-12-04",
+   "dia": "Viernes",
+   "servicio": "RPA",
+   "persona1": "Victor Bozo",
+   "sede1": "Barquisimeto",
    "formato1": "Video",
    "persona2": "",
    "sede2": "",
@@ -186,6 +362,22 @@
    "persona1": "Ashley Carucci",
    "sede1": "Caracas",
    "formato1": "Video",
+   "persona2": "",
+   "sede2": "",
+   "formato2": "",
+   "persona3": "",
+   "sede3": "",
+   "que": "",
+   "listo": false,
+   "plataformas": "Instagram, TikTok, YouTube"
+  },
+  {
+   "fecha": "2026-12-05",
+   "dia": "Sábado",
+   "servicio": "Curso especial",
+   "persona1": "Pedro Meléndez",
+   "sede1": "",
+   "formato1": "Curso especial",
    "persona2": "",
    "sede2": "",
    "formato2": "",
@@ -276,6 +468,18 @@
    "nota": "1 grupo"
   },
   {
+   "fecha": "2026-11-30",
+   "titulo": "Supervivencia",
+   "sede": "Barquisimeto",
+   "nota": "2 grupos"
+  },
+  {
+   "fecha": "2026-12-01",
+   "titulo": "Supervivencia",
+   "sede": "Barquisimeto",
+   "nota": "2 grupos"
+  },
+  {
    "fecha": "2026-12-03",
    "titulo": "Misa",
    "sede": "Barquisimeto",
@@ -304,7 +508,7 @@
   "Charallave": "Salomón Beltrán",
   "Margarita": "Oriana"
  },
- "fuente_eventos": "https://idea-calendario.soporte-23f.workers.dev (Calendario de Eventos de la Base de Conocimiento). Solo: supervivencia, acto de grado, misa, firma de acto, open day, servicio a bordo.",
+ "fuente_eventos": "https://idea-calendario.soporte-23f.workers.dev (Calendario de Eventos de Planificación: https://aeroidea.net/soporte2/index.php/2026/07/11/calendario-de-eventos-doc/)",
  "cursos_por_sede": {
   "San Cristóbal": [
    "TDC",
@@ -313,14 +517,16 @@
   "Valencia": [
    "TDC",
    "TMA",
-   "Inglés"
+   "Inglés",
+   "RPA"
   ],
   "Caracas": [
    "TDC",
    "TMA",
    "PPA",
    "Inglés",
-   "DDV"
+   "DDV",
+   "RPA"
   ],
   "Barquisimeto": [
    "TDC",
@@ -328,12 +534,14 @@
    "PPA",
    "Inglés",
    "DDV",
-   "Aviónica"
+   "Aviónica",
+   "RPA"
   ],
   "Maracaibo": [
    "TDC",
    "TMA",
-   "PPA"
+   "PPA",
+   "RPA"
   ],
   "Margarita": [
    "Inglés"
