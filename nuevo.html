@@ -1127,7 +1127,7 @@
 <script src="jpg.js?v=3"></script>
 <script>
   // ── Auto-actualización: si el teléfono o el navegador guardó una versión vieja, se recarga sola con la nueva ──
-  var GAL_VERSION='202611281400';
+  var GAL_VERSION='202611301825';
   (function(){
     try{
       fetch('version.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
@@ -3411,7 +3411,7 @@
       }
       var rango=base.getDate()+' '+MES[base.getMonth()]+' – '+fin.getDate()+' '+MES[fin.getMonth()];
       var cab='<div class="itin-h"><h2>Itinerario de los publicistas</h2><span class="wk">Semana del '+rango+'</span>'+
-        '<div class="itin-nav"><button data-w="-1" aria-label="Semana anterior">‹</button><button class="hoy" data-w="0">Esta semana</button><button data-w="1" aria-label="Semana siguiente">›</button></div></div>';
+        '<div class="itin-nav"><button data-w="-1" aria-label="Semana anterior">‹</button><button class="hoy" data-w="0">Esta semana</button><button data-w="1" aria-label="Semana siguiente">›</button><button data-itin-ref="1" aria-label="Actualizar itinerario" title="Actualizar desde ÉTER ahora">↻</button></div></div>';
       if(!sem.length&&!semEvs.length){
         sec.innerHTML=cab+'<div class="itin-none">'+(filas.length?'No hay asignaciones cargadas para esta semana.':'El itinerario todavía no está cargado. La CCO lo llena en Airtable › «10.5 Calendario Semanal», con la fecha de cada asignación.')+'</div>';
       } else {
@@ -3462,9 +3462,12 @@
       var mb=e.target.closest('[data-em]'); if(mb){EVMES=new Date(EVMES.getFullYear(),EVMES.getMonth()+(+mb.getAttribute('data-em')),1);EVSEL='';pintar();}
     });
     sec.addEventListener('click',function(e){
+      var rb=e.target.closest('[data-itin-ref]');
+      if(rb){ rb.disabled=true; rb.textContent='…'; refrescarEter(true).then(function(){if(window.toast)toast('Itinerario actualizado');}); return; }
       var b=e.target.closest('[data-w]'); if(!b)return;
       var w=+b.getAttribute('data-w'); if(w===0)base=lunes(new Date()); else base.setDate(base.getDate()+7*w);
       EVMES=null; EVSEL=''; pintar();
+      if(w===0)refrescarEter(false);
     });
     // Solo en la vista de inicio (se esconde al buscar, filtrar o abrir un álbum, igual que la portada).
     function sync(){var h=$('hero');sec.classList.toggle('off',!!(h&&h.classList.contains('off')));}
@@ -3484,15 +3487,25 @@
       if(!arr||!arr.length)return;
       CAL=(CAL||[]).filter(function(r){return !/^\d{4}-\d{2}-\d{2}/.test(r.fecha||'');}).concat(arr);
     }
+    var ULT_ETER=0, ETER_INFLIGHT=null;
+    function refrescarEter(forzar){
+      var ahora=Date.now();
+      if(!forzar&&(ahora-ULT_ETER)<3000)return Promise.resolve();
+      if(ETER_INFLIGHT)return ETER_INFLIGHT;
+      ULT_ETER=ahora;
+      var url=ETER_ITIN+'?fresh=1&_t='+ahora;
+      ETER_INFLIGHT=fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+        var items=normalizarItin(Array.isArray(d)?d:(d&&d.itinerario));
+        if(!items.length)return;
+        VIVO_ITIN=true; EXTRA=items; aplicarItin(items); pintar(); sync();
+      }).catch(function(){}).then(function(){ ETER_INFLIGHT=null; });
+      return ETER_INFLIGHT;
+    }
     function respaldo(){
       if(EXTRA&&EXTRA.length){aplicarItin(EXTRA);pintar();sync();}
       if(CARGANDO_ITIN)return;
       CARGANDO_ITIN=true;
-      fetch(ETER_ITIN,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
-        var items=normalizarItin(Array.isArray(d)?d:(d&&d.itinerario));
-        if(!items.length)return;
-        VIVO_ITIN=true; EXTRA=items; aplicarItin(items); pintar(); sync();
-      }).catch(function(){});
+      refrescarEter(true);
       fetch('itinerario.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
         var fb=normalizarItin(d&&d.itinerario);
         EVENTOS=(d&&d.eventos)||[]; NOTA_EV=(d&&d.nota_eventos)||''; DESDE=(d&&d.desde)||'';
@@ -3503,6 +3516,10 @@
         }
         pintar(); sync(); enVivo();
       }).catch(function(){});
+      // Auto-refresco instantáneo al volver desde la pestaña de ÉTER y cada 30 s mientras la galería esté abierta.
+      document.addEventListener('visibilitychange',function(){ if(!document.hidden)refrescarEter(false); });
+      window.addEventListener('focus',function(){ refrescarEter(false); });
+      setInterval(function(){ if(!document.hidden)refrescarEter(false); },30000);
     }
     // Eventos en vivo: el mismo Calendario de Eventos de la Base de Conocimiento (aeroidea.net/soporte2).
     // Lo que trae itinerario.json (quién cubre, notas) se cruza por fecha + sede + tipo de evento.
