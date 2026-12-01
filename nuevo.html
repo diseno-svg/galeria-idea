@@ -1127,7 +1127,7 @@
 <script src="jpg.js?v=3"></script>
 <script>
   // ── Auto-actualización: si el teléfono o el navegador guardó una versión vieja, se recarga sola con la nueva ──
-  var GAL_VERSION='202611301825';
+  var GAL_VERSION='202612011810';
   (function(){
     try{
       fetch('version.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
@@ -3383,9 +3383,9 @@
         if(i<7)nEv+=evsDia.length;
         var h='';
         its.forEach(function(r){
-          var est=subido(r)?'ok':(f<hoy?(DESDE&&f<DESDE?'pr':'pe'):'pr');
+          var estTxt=String(r.estado||'').trim(); var est=subido(r)?'ok':(/no\s*publicado|pendiente/i.test(estTxt)?'pe':(f<hoy?(DESDE&&f<DESDE?'pr':'pe'):'pr'));
           if(i<7){if(est==='ok')nOk++; else if(est==='pe')nPe++; else nPr++;}
-          var lab={ok:'✓ Subido',pe:'Pendiente',pr:(f===hoy?'Hoy':(f<hoy?'—':'Programado'))}[est];
+          var lab=estTxt?esc(estTxt):{ok:'✓ Subido',pe:'No publicado',pr:(f===hoy?'Hoy':(f<hoy?'—':'Programado'))}[est];
           var esEsp=(r.formato1==='Curso especial'||/especial/i.test(r.servicio||''));
           var pp=[]; if(r.persona1)pp.push('<b>'+esc(r.persona1)+'</b>'+(r.sede1?' · '+esc(r.sede1):'')+(r.formato1?' · '+esc(r.formato1):'')+(r.persona2?' <small>AM</small>':''));
           if(r.persona2)pp.push('<b>'+esc(r.persona2)+'</b>'+(r.formato2?' · '+esc(r.formato2):'')+' <small>PM</small>');
@@ -3415,7 +3415,7 @@
       if(!sem.length&&!semEvs.length){
         sec.innerHTML=cab+'<div class="itin-none">'+(filas.length?'No hay asignaciones cargadas para esta semana.':'El itinerario todavía no está cargado. La CCO lo llena en Airtable › «10.5 Calendario Semanal», con la fecha de cada asignación.')+'</div>';
       } else {
-        sec.innerHTML=cab+'<div class="itin-sum">'+(nOk?'<span class="ok">✓ '+nOk+' subido'+(nOk>1?'s':'')+'</span>':'')+(nPe?'<span class="pe">'+nPe+' pendiente'+(nPe>1?'s':'')+'</span>':'')+(nPr?'<span>'+nPr+' por grabar</span>':'')+(nEv?'<span class="evb">📣 '+nEv+' evento'+(nEv>1?'s':'')+' en sede</span>':'')+'</div><div class="itin-days">'+dias+'</div>';
+        sec.innerHTML=cab+'<div class="itin-sum">'+(nOk?'<span class="ok">✓ '+nOk+' subido'+(nOk>1?'s':'')+'</span>':'')+(nPe?'<span class="pe">'+nPe+' no publicado'+(nPe>1?'s':'')+'</span>':'')+(nPr?'<span>'+nPr+' por grabar</span>':'')+(nEv?'<span class="evb">📣 '+nEv+' evento'+(nEv>1?'s':'')+' en sede</span>':'')+'</div><div class="itin-days">'+dias+'</div>';
         if(MOV){
           var box=sec.querySelector('.itin-days'), t=sec.querySelector('.itin-day.today'); if(t)box.scrollLeft=t.offsetLeft-box.offsetLeft-16;
           // Al deslizar, el título dice de qué semana es lo que se está viendo.
