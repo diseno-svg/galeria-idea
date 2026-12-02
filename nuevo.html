@@ -1131,7 +1131,7 @@
 <script src="jpg.js?v=3"></script>
 <script>
   // ── Auto-actualización: si el teléfono o el navegador guardó una versión vieja, se recarga sola con la nueva ──
-  var GAL_VERSION='202612021725';
+  var GAL_VERSION='202612021735';
   (function(){
     try{
       fetch('version.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
@@ -3391,7 +3391,7 @@
           if(i<7){if(est==='ok')nOk++; else if(est==='pe')nPe++; else nPr++;}
           var lab=estTxt?esc(estTxt):{ok:'✓ Subido',pe:'No publicado',pr:(f===hoy?'Hoy':(f<hoy?'—':'Programado'))}[est];
           var esEsp=(r.formato1==='Curso especial'||/especial/i.test(r.servicio||''));
-          var pers1=r.persona1||''; if(nrm(r.sede1)==='barquisimeto'&&(!pers1||/victor\s*bozo/i.test(pers1)))pers1='Valentina';
+          var pers1=String(r.persona1||'').replace(/\s*\[Apellido\]\s*/i,'').trim(); if(nrm(r.sede1)==='barquisimeto'&&(!pers1||/victor\s*bozo/i.test(pers1)))pers1='Valentina';
           var pp=[]; if(pers1)pp.push('<b>'+esc(pers1)+'</b>'+(r.sede1?' · '+esc(r.sede1):'')+(r.formato1?' · '+esc(r.formato1):'')+(r.persona2?' <small>AM</small>':''));
           if(r.persona2)pp.push('<b>'+esc(r.persona2)+'</b>'+(r.formato2?' · '+esc(r.formato2):'')+' <small>PM</small>');
           if(r.persona3)pp.push('<b>'+esc(r.persona3)+'</b> <small>extra</small>');
