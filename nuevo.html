@@ -1131,7 +1131,7 @@
 <script src="jpg.js?v=3"></script>
 <script>
   // ── Auto-actualización: si el teléfono o el navegador guardó una versión vieja, se recarga sola con la nueva ──
-  var GAL_VERSION='202612021635';
+  var GAL_VERSION='202612021725';
   (function(){
     try{
       fetch('version.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
@@ -3391,13 +3391,14 @@
           if(i<7){if(est==='ok')nOk++; else if(est==='pe')nPe++; else nPr++;}
           var lab=estTxt?esc(estTxt):{ok:'✓ Subido',pe:'No publicado',pr:(f===hoy?'Hoy':(f<hoy?'—':'Programado'))}[est];
           var esEsp=(r.formato1==='Curso especial'||/especial/i.test(r.servicio||''));
-          var pp=[]; if(r.persona1)pp.push('<b>'+esc(r.persona1)+'</b>'+(r.sede1?' · '+esc(r.sede1):'')+(r.formato1?' · '+esc(r.formato1):'')+(r.persona2?' <small>AM</small>':''));
+          var pers1=r.persona1||''; if(nrm(r.sede1)==='barquisimeto'&&(!pers1||/victor\s*bozo/i.test(pers1)))pers1='Valentina';
+          var pp=[]; if(pers1)pp.push('<b>'+esc(pers1)+'</b>'+(r.sede1?' · '+esc(r.sede1):'')+(r.formato1?' · '+esc(r.formato1):'')+(r.persona2?' <small>AM</small>':''));
           if(r.persona2)pp.push('<b>'+esc(r.persona2)+'</b>'+(r.formato2?' · '+esc(r.formato2):'')+' <small>PM</small>');
           if(r.persona3)pp.push('<b>'+esc(r.persona3)+'</b> <small>extra</small>');
           h+=r.persona2?('<div class="itin-it '+est+'"><div class="cu">'+esc(r.servicio||'Sin curso')+'<span class="st">'+lab+'</span></div>'+
             (pp.length?'<div class="pp">'+pp.join('<br>')+'</div>':'')+'</div>')
             :('<div class="itin-it '+est+(esEsp?' esp':'')+'">'+'<div class="cu">'+(esEsp?'⭐ ':(/navidad/i.test(r.servicio||'')?'🎄 ':''))+esc(r.servicio||'Sin curso')+'<span class="st">'+lab+'</span></div>'+
-            (r.sede1?'<div class="q"><b>'+esc(r.sede1)+'</b></div>':'')+'<div class="pp"><b>'+esc(r.persona1||'')+'</b></div>'+
+            (r.sede1?'<div class="q"><b>'+esc(r.sede1)+'</b></div>':'')+'<div class="pp"><b>'+esc(pers1)+'</b></div>'+
             '</div>');
         });
         evsDia.forEach(function(e){
@@ -3485,7 +3486,7 @@
     function normalizarItin(arr){
       return (Array.isArray(arr)?arr:[]).filter(function(r){return r&&/^\d{4}-\d{2}-\d{2}/.test(String(r.fecha||''));}).map(function(r){
         var o=Object.assign({},r,{que:''});
-        if(nrm(o.sede1)==='barquisimeto'&&!o.persona1)o.persona1='Victor Bozo';
+        if(nrm(o.sede1)==='barquisimeto'&&(!o.persona1||/victor\s*bozo/i.test(o.persona1)))o.persona1='Valentina';
         return o;
       });
     }
@@ -3515,7 +3516,7 @@
       fetch('itinerario.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
         var fb=normalizarItin(d&&d.itinerario);
         EVENTOS=(d&&d.eventos)||[]; NOTA_EV=(d&&d.nota_eventos)||''; DESDE=(d&&d.desde)||'';
-        RESP=Object.assign({Barquisimeto:'Victor Bozo'},(d&&d.responsables)||{});
+        RESP=Object.assign({Barquisimeto:'Valentina'},(d&&d.responsables)||{});
         if(!VIVO_ITIN&&fb.length){
           EXTRA=fb; aplicarItin(fb);
           if(DESDE&&iso(base)<iso(lunes(new Date(DESDE+'T12:00:00')))&&!fb.some(function(r){var f=String(r.fecha);return f>=iso(base)&&f<=iso(new Date(base.getTime()+6*864e5));}))base=lunes(new Date(DESDE+'T12:00:00'));
