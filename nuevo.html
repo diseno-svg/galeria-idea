@@ -1131,7 +1131,7 @@
 <script src="jpg.js?v=3"></script>
 <script>
   // ── Auto-actualización: si el teléfono o el navegador guardó una versión vieja, se recarga sola con la nueva ──
-  var GAL_VERSION='202612021350';
+  var GAL_VERSION='202612021415';
   (function(){
     try{
       fetch('version.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
@@ -3396,7 +3396,7 @@
           if(r.persona3)pp.push('<b>'+esc(r.persona3)+'</b> <small>extra</small>');
           h+=r.persona2?('<div class="itin-it '+est+'"><div class="cu">'+esc(r.servicio||'Sin curso')+'<span class="st">'+lab+'</span></div>'+
             (pp.length?'<div class="pp">'+pp.join('<br>')+'</div>':'')+'</div>')
-            :('<div class="itin-it '+est+(esEsp?' esp':'')+'">'+'<div class="cu">'+(esEsp?'⭐ ':'')+esc(r.servicio||'Sin curso')+'<span class="st">'+lab+'</span></div>'+
+            :('<div class="itin-it '+est+(esEsp?' esp':'')+'">'+'<div class="cu">'+(esEsp?'⭐ ':(/navidad/i.test(r.servicio||'')?'🎄 ':''))+esc(r.servicio||'Sin curso')+'<span class="st">'+lab+'</span></div>'+
             (r.sede1?'<div class="q"><b>'+esc(r.sede1)+'</b></div>':'')+'<div class="pp"><b>'+esc(r.persona1||'')+'</b></div>'+
             '</div>');
         });
@@ -3416,7 +3416,7 @@
       var rango=base.getDate()+' '+MES[base.getMonth()]+' – '+fin.getDate()+' '+MES[fin.getMonth()];
       var cab='<div class="itin-h"><h2>Itinerario de los publicistas</h2><span class="wk">Semana del '+rango+'</span>'+
         '<div class="itin-nav"><button data-w="-1" aria-label="Semana anterior">‹</button><button class="hoy" data-w="0">Esta semana</button><button data-w="1" aria-label="Semana siguiente">›</button><button data-itin-ref="1" aria-label="Actualizar itinerario" title="Actualizar desde ÉTER ahora">↻</button></div></div>';
-      var esDic=(base.getMonth()===11||fin.getMonth()===11); var xmas=esDic?'<div class="itin-xmas"><div><b>🎄 Contenido adaptado a Navidad</b><small>Todo el contenido de diciembre debe estar adaptado a Navidad · 24 y 31 dic publica CCO (mañana y tarde).</small></div><span class="xb">2 veces / semana</span></div>':'';
+      var esDic=(base.getMonth()===11||fin.getMonth()===11); var xmas=esDic?'<div class="itin-xmas"><div><b>🎄 Contenido adaptado a Navidad</b><small>Todo el contenido de diciembre debe estar adaptado a Navidad · 24, 25 y 31 dic: mañana CCO y tarde Video de Navidad (sin curso) · Todo después del 15 se deja programado.</small></div><span class="xb">2 veces / semana</span></div>':'';
       if(!sem.length&&!semEvs.length){
         sec.innerHTML=cab+xmas+'<div class="itin-none">'+(filas.length?'No hay asignaciones cargadas para esta semana.':'El itinerario todavía no está cargado. La CCO lo llena en Airtable › «10.5 Calendario Semanal», con la fecha de cada asignación.')+'</div>';
       } else {
