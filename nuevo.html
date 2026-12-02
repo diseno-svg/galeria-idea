@@ -1131,7 +1131,7 @@
 <script src="jpg.js?v=3"></script>
 <script>
   // ── Auto-actualización: si el teléfono o el navegador guardó una versión vieja, se recarga sola con la nueva ──
-  var GAL_VERSION='202612021415';
+  var GAL_VERSION='202612021635';
   (function(){
     try{
       fetch('version.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
@@ -3416,7 +3416,8 @@
       var rango=base.getDate()+' '+MES[base.getMonth()]+' – '+fin.getDate()+' '+MES[fin.getMonth()];
       var cab='<div class="itin-h"><h2>Itinerario de los publicistas</h2><span class="wk">Semana del '+rango+'</span>'+
         '<div class="itin-nav"><button data-w="-1" aria-label="Semana anterior">‹</button><button class="hoy" data-w="0">Esta semana</button><button data-w="1" aria-label="Semana siguiente">›</button><button data-itin-ref="1" aria-label="Actualizar itinerario" title="Actualizar desde ÉTER ahora">↻</button></div></div>';
-      var esDic=(base.getMonth()===11||fin.getMonth()===11); var xmas=esDic?'<div class="itin-xmas"><div><b>🎄 Contenido adaptado a Navidad</b><small>Todo el contenido de diciembre debe estar adaptado a Navidad · 24, 25 y 31 dic: mañana CCO y tarde Video de Navidad (sin curso) · Todo después del 15 se deja programado.</small></div><span class="xb">2 veces / semana</span></div>':'';
+      var esDicPuro=(base.getMonth()===11&&fin.getMonth()===11), esCruceEne=(base.getMonth()===11&&fin.getMonth()===0);
+      var xmas=esDicPuro?'<div class="itin-xmas"><div><b>🎄 Contenido adaptado a Navidad (hasta el 31 dic)</b><small>Todo el contenido de diciembre debe estar adaptado a Navidad · 24, 25 y 31 dic: mañana CCO y tarde Video de Navidad (sin curso) · Todo después del 15 se deja programado.</small></div><span class="xb">2×/sem · Charallave 1×</span></div>':(esCruceEne?'<div class="itin-xmas"><div><b>🎄 Navidad hasta el 31 dic · ✨ Desde el 1 ene: contenido normal</b><small>28 al 31 dic: contenido adaptado a Navidad (31 dic mañana CCO y tarde Video de Navidad) · Después del 31 dic: contenido normal de inicio de año.</small></div><span class="xb">Normal desde 1 ene</span></div>':'');
       if(!sem.length&&!semEvs.length){
         sec.innerHTML=cab+xmas+'<div class="itin-none">'+(filas.length?'No hay asignaciones cargadas para esta semana.':'El itinerario todavía no está cargado. La CCO lo llena en Airtable › «10.5 Calendario Semanal», con la fecha de cada asignación.')+'</div>';
       } else {
