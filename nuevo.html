@@ -1123,11 +1123,15 @@
   .fpill.on small{opacity:.8}
   .up-ggrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
   @media(max-width:540px){.up-ggrid{grid-template-columns:1fr}}
+  .itin-xmas{margin:10px 0 6px;padding:11px 16px;border-radius:14px;background:linear-gradient(90deg,rgba(1,39,92,.92),rgba(10,30,61,.92));border:1px solid rgba(252,183,45,.65);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+  .itin-xmas b{color:#FCB72D;font-size:13.5px;letter-spacing:.01em}
+  .itin-xmas small{color:#E3F0FB;font-size:12px;display:block;margin-top:2px}
+  .itin-xmas .xb{background:#FCB72D;color:#01275C;font:800 11px var(--font);padding:4px 10px;border-radius:999px;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
 </style>
 <script src="jpg.js?v=3"></script>
 <script>
   // ── Auto-actualización: si el teléfono o el navegador guardó una versión vieja, se recarga sola con la nueva ──
-  var GAL_VERSION='202612011810';
+  var GAL_VERSION='202612021350';
   (function(){
     try{
       fetch('version.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
@@ -3412,10 +3416,11 @@
       var rango=base.getDate()+' '+MES[base.getMonth()]+' – '+fin.getDate()+' '+MES[fin.getMonth()];
       var cab='<div class="itin-h"><h2>Itinerario de los publicistas</h2><span class="wk">Semana del '+rango+'</span>'+
         '<div class="itin-nav"><button data-w="-1" aria-label="Semana anterior">‹</button><button class="hoy" data-w="0">Esta semana</button><button data-w="1" aria-label="Semana siguiente">›</button><button data-itin-ref="1" aria-label="Actualizar itinerario" title="Actualizar desde ÉTER ahora">↻</button></div></div>';
+      var esDic=(base.getMonth()===11||fin.getMonth()===11); var xmas=esDic?'<div class="itin-xmas"><div><b>🎄 Contenido adaptado a Navidad</b><small>Todo el contenido de diciembre debe estar adaptado a Navidad · 24 y 31 dic publica CCO (mañana y tarde).</small></div><span class="xb">2 veces / semana</span></div>':'';
       if(!sem.length&&!semEvs.length){
-        sec.innerHTML=cab+'<div class="itin-none">'+(filas.length?'No hay asignaciones cargadas para esta semana.':'El itinerario todavía no está cargado. La CCO lo llena en Airtable › «10.5 Calendario Semanal», con la fecha de cada asignación.')+'</div>';
+        sec.innerHTML=cab+xmas+'<div class="itin-none">'+(filas.length?'No hay asignaciones cargadas para esta semana.':'El itinerario todavía no está cargado. La CCO lo llena en Airtable › «10.5 Calendario Semanal», con la fecha de cada asignación.')+'</div>';
       } else {
-        sec.innerHTML=cab+'<div class="itin-sum">'+(nOk?'<span class="ok">✓ '+nOk+' subido'+(nOk>1?'s':'')+'</span>':'')+(nPe?'<span class="pe">'+nPe+' no publicado'+(nPe>1?'s':'')+'</span>':'')+(nPr?'<span>'+nPr+' por grabar</span>':'')+(nEv?'<span class="evb">📣 '+nEv+' evento'+(nEv>1?'s':'')+' en sede</span>':'')+'</div><div class="itin-days">'+dias+'</div>';
+        sec.innerHTML=cab+xmas+'<div class="itin-sum">'+(nOk?'<span class="ok">✓ '+nOk+' subido'+(nOk>1?'s':'')+'</span>':'')+(nPe?'<span class="pe">'+nPe+' no publicado'+(nPe>1?'s':'')+'</span>':'')+(nPr?'<span>'+nPr+' por grabar</span>':'')+(nEv?'<span class="evb">📣 '+nEv+' evento'+(nEv>1?'s':'')+' en sede</span>':'')+'</div><div class="itin-days">'+dias+'</div>';
         if(MOV){
           var box=sec.querySelector('.itin-days'), t=sec.querySelector('.itin-day.today'); if(t)box.scrollLeft=t.offsetLeft-box.offsetLeft-16;
           // Al deslizar, el título dice de qué semana es lo que se está viendo.
