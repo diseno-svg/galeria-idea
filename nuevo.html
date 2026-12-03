@@ -1131,7 +1131,7 @@
 <script src="jpg.js?v=3"></script>
 <script>
   // ── Auto-actualización: si el teléfono o el navegador guardó una versión vieja, se recarga sola con la nueva ──
-  var GAL_VERSION='202612021735';
+  var GAL_VERSION='202612031710';
   (function(){
     try{
       fetch('version.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
@@ -1374,7 +1374,22 @@
         if(cb)cb(null);
         return;
       }
-      hideSplash(); if(cb)cb(e); else onErr(e);
+      // Plan C: si el catálogo JSON principal (1eURdGqo8-mjYhzMJttVHpCFgzEoa-hd1) da 404 o sin permiso, leer directo las carpetas vivas de Drive (vivo.js).
+      var cargarVivoFB=function(){
+        if(!window.GaleriaVivo){ hideSplash(); if(cb)cb(e); else onErr(e); return; }
+        window.GaleriaVivo.cargar().then(function(rows){
+          if(rows&&rows.length){
+            onData(rows); hideSplash();
+            if(window.toast)setTimeout(function(){toast('Catálogo principal sin acceso (404): mostrando carpetas recientes de Drive');},1000);
+            if(cb)cb(null);
+          } else { hideSplash(); if(cb)cb(e); else onErr(e); }
+        }).catch(function(){ hideSplash(); if(cb)cb(e); else onErr(e); });
+      };
+      if(window.GaleriaVivo){ cargarVivoFB(); } else {
+        var sv=document.createElement('script'); sv.src='vivo.js?v='+Date.now();
+        sv.onload=cargarVivoFB; sv.onerror=function(){ hideSplash(); if(cb)cb(e); else onErr(e); };
+        document.head.appendChild(sv);
+      }
     });
   }
   function marcarActualizado(iso){
@@ -3553,7 +3568,7 @@
       }).catch(function(){});
     }
     var _od=window.onData; window.onData=function(){var r=_od.apply(this,arguments);try{pintar();sync();respaldo();}catch(e){}return r;};
-    if(ALL.length){pintar();respaldo();}
+    pintar(); respaldo();
   })();
 
   // ── v17: las piezas editadas (estado «Listo») se agrupan en un álbum por sede ──
